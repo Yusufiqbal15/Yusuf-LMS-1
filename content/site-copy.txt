@@ -1,0 +1,39 @@
+*"Design a Personalized E-Learning Platform with Adaptive Content Recommendation. The website should have a modern, clean, and engaging UI that makes students feel happy, motivated, and comfortable while learning. Use bright colors, playful illustrations, and smooth animations to create a positive learning environment.
+
+The platform should include the following pages and features:
+
+Landing Page / Home – Hero section with motivational headline, student-friendly illustrations, course highlights, testimonials, and a call-to-action “Start Learning.”
+
+Login / Signup Page – Clean UI with social login options. Make it welcoming with illustrations of happy students.
+
+Dashboard (Personalized for each student) – Display recommended courses, progress tracking, motivational quotes, daily learning goals, and gamification elements like badges.
+
+Course Catalog – A well-structured course browsing page with filters (subject, difficulty, duration). Each course card should show ratings, popularity, and personalized recommendation tags like “Best for You.”
+
+Course Details Page – Overview of the course, syllabus, instructor bio, difficulty level, student reviews, and a “Start Learning” button.
+
+Learning Page / Video Player – Modern video player with transcript, notes panel, discussion forum, and recommended next lessons. Add a progress bar and motivational messages.
+
+Adaptive Recommendation Engine Page – Show personalized suggestions (e.g., “Since you liked Python Basics, we recommend Data Science Fundamentals”). Use AI-powered visuals for personalization.
+
+Profile Page – Student’s bio, completed courses, earned badges, and a happiness meter (gamified progress tracker).
+
+Community Page – Forum for students to ask questions, share knowledge, and connect. Add reaction emojis for a fun experience.
+
+Admin Panel – For managing courses, instructors, and analytics. Clean, professional UI.
+
+💡 Design Guidelines:
+
+Use playful but professional design (mix of EdTech + Gamification).
+
+Colors: Blue + Green gradients with soft highlights (positive vibes).
+
+Fonts: Modern, round-edged (friendly).
+
+Add animations/micro-interactions (hover effects, smooth transitions).
+
+Every page should feel motivational, stress-free, and rewarding.
+
+Use logic for adaptive content → recommendations based on student progress and interests.
+
+Final goal: A beautiful, complete, student-friendly web platform that feels like a mix of Coursera + Duolingo + ClassDojo but personalized and fun.*
