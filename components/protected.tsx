@@ -13,10 +13,11 @@ export function Protected({
   children: React.ReactNode
   roles?: Array<"student" | "teacher">
 }) {
-  const { user } = useAuth()
+  const { user, isLoaded } = useAuth()
   const router = useRouter()
 
   useEffect(() => {
+    if (!isLoaded) return
     if (!user) {
       router.replace("/login")
       return
@@ -24,8 +25,9 @@ export function Protected({
     if (roles && user && !roles.includes(user.role)) {
       router.replace("/dashboard")
     }
-  }, [user, router, roles])
+  }, [user, router, roles, isLoaded])
 
+  if (!isLoaded) return null
   if (!user) return null
   if (roles && user && !roles.includes(user.role)) return null
   return <>{children}</>

@@ -2,7 +2,7 @@
 
 import type React from "react"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { useAuth } from "@/hooks/use-auth"
 import { Button } from "@/components/ui/button"
@@ -11,15 +11,21 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 
 export default function LoginPage() {
   const router = useRouter()
-  const { user, signIn } = useAuth()
+  const { user, signIn, isLoaded } = useAuth()
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
+  const didRedirectRef = useRef(false)
 
   useEffect(() => {
-    if (user) router.replace("/dashboard")
-  }, [user, router])
+    if (!isLoaded) return
+    if (user && !didRedirectRef.current) {
+      didRedirectRef.current = true
+      const dest = user.role === "teacher" ? "/teacher/dashboard" : "/dashboard"
+      router.replace(dest)
+    }
+  }, [user, router, isLoaded])
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -27,7 +33,10 @@ export default function LoginPage() {
     setLoading(true)
     try {
       await signIn(email, password, "student")
-      router.push("/dashboard")
+      if (!didRedirectRef.current) {
+        didRedirectRef.current = true
+        router.replace("/dashboard")
+      }
     } catch (err: any) {
       setError(err?.message || "Sign-in failed")
     } finally {

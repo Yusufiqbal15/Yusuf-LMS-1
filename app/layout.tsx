@@ -7,6 +7,7 @@ import "./globals.css"
 import { Suspense } from "react"
 import { Footer } from "@/components/footer"
 import { AnimatedBackground } from "@/components/animated-background"
+import { Header } from "@/components/header"
 
 export const metadata: Metadata = {
   title: "v0 App",
@@ -27,7 +28,10 @@ export default function RootLayout({
           {/* aria-hidden and pointer-events-none ensure it's decorative */}
           <AnimatedBackground />
         </Suspense>
-        {children}
+        <Header />
+        <main>
+          {children}
+        </main>
         <Footer />
         <Analytics />
       </body>

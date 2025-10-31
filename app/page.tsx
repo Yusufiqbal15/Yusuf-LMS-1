@@ -1,10 +1,13 @@
 import Link from "next/link"
 import { Hero } from "@/components/hero"
 import { FeatureCards } from "@/components/feature-cards"
+import { FeaturedCourses } from "@/components/featured-courses"
+import { AuthRedirectOnHome } from "@/components/auth-redirect"
 
 export default function HomePage() {
   return (
     <main className="min-h-dvh">
+      <AuthRedirectOnHome />
       <Hero />
       <section className="px-4 py-10 md:py-16 mx-auto max-w-6xl">
         <h2 className="text-2xl md:text-3xl font-semibold text-balance mb-6">Why learn with us</h2>
@@ -26,6 +29,7 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
+      <FeaturedCourses />
     </main>
   )
 }

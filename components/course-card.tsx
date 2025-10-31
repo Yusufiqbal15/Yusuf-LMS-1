@@ -3,6 +3,24 @@ import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
 import type { Course } from "@/lib/mock-data"
 
+const courseImages = [
+  "/data science.jpeg",
+  "/machine learning.jpeg",
+  "/system design.jpeg",
+  "/web designing.jpeg",
+  "/web desiging .jpeg",
+  "/placeholder.jpg",
+]
+
+function pickImageForCourse(id: string) {
+  let hash = 0
+  for (let i = 0; i < id.length; i++) {
+    hash = (hash * 31 + id.charCodeAt(i)) >>> 0
+  }
+  const idx = hash % courseImages.length
+  return courseImages[idx]
+}
+
 export function CourseCard({ course }: { course: Course }) {
   return (
     <Card className="bg-card h-full flex flex-col">
@@ -11,9 +29,10 @@ export function CourseCard({ course }: { course: Course }) {
       </CardHeader>
       <CardContent className="text-sm text-muted-foreground">
         <img
-          src={`/.jpg?height=160&width=320&query=${encodeURIComponent(course.title)}`}
+          src={pickImageForCourse(course.id)}
           alt={`Cover image for ${course.title}`}
-          className="w-full h-40 object-cover rounded-md mb-3"
+          loading="lazy"
+          className="w-full h-40 object-cover rounded-md mb-3 transition-transform duration-300 will-change-transform group-hover:scale-[1.02]"
         />
         <div className="flex items-center justify-between">
           <span className="font-medium text-foreground capitalize">{course.level}</span>

@@ -8,12 +8,14 @@ const STORAGE_KEY = "elearn_user"
 
 export function useAuth() {
   const [user, setUser] = useState<User | null>(null)
+  const [isLoaded, setIsLoaded] = useState(false)
 
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY)
       if (raw) setUser(JSON.parse(raw))
     } catch {}
+    setIsLoaded(true)
   }, [])
 
   const signIn = useCallback(async (email: string, password: string, role: "student" | "teacher" = "student") => {
@@ -35,5 +37,5 @@ export function useAuth() {
     setUser(null)
   }, [])
 
-  return useMemo(() => ({ user, signIn, signOut }), [user, signIn, signOut])
+  return useMemo(() => ({ user, signIn, signOut, isLoaded }), [user, signIn, signOut, isLoaded])
 }

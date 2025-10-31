@@ -123,3 +123,24 @@
     @apply bg-background text-foreground;
   }
 }
+
+@layer utilities {
+  @keyframes float-slow {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+  }
+  .animate-float-slow {
+    animation: float-slow 6s ease-in-out infinite;
+  }
+
+  @keyframes gentle-tilt {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(2deg) scale(1.03); }
+    100% { transform: rotate(0deg) scale(1); }
+  }
+  .animate-gentle-tilt {
+    animation: gentle-tilt 5s ease-in-out infinite;
+    transform-origin: center;
+  }
+}
